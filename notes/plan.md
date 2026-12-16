@@ -12,15 +12,15 @@
   - [x] （3）筛选至少 36 个月非缺失回报率：3,686 → **2,938 只**（剔除 748 只）；筛选后 424,107 行；证据：Notebook cell 7 实际输出
   - [x] （4）排序、`info()`、前 10 行与保存：424,107 行 × 5 列，回报率非缺失 422,198（缺失 1,909）；已保存 `outputs/2026-12-16-stock_ret_val_panel.parquet` 并读回形状一致；证据：Notebook cell 9 实际输出、cell 10 作答说明
   - [x] （5）计算四个阶段累积收益 $R_{i,t}(-3,-1)$、$R_{i,t}(-6,-1)$、$R_{i,t}(-12,-7)$、$R_{i,t}(-36,-25)$ 并输出 `describe()`、`info()`：有效数 413,384 / 404,570 / 386,942 / 316,430，缺失 10,723 / 19,537 / 37,165 / 107,677；首个有值月份 200204/200207/200301/200501；424,107 行 × 9 列；保存 `outputs/2026-12-16-stock_ret_val_with_stage_returns.parquet` 读回一致；手算抽查 `000001` 200204/200301/200501 一致；证据：Notebook cell 12 实际输出、cell 13 作答说明、`logs/2026-12-16-第2小题(5)阶段累积收益.md`
-- [ ] 第 3 小题：多空组合 `hl_ports_df` 与累计收益曲线
+- [ ] 第 3 小题：多空组合 `hl_ports_df` 与累计收益曲线（两个子项已完成，统一待最终检查后勾选）
   - [x] 四个指标多空组合 `hl_ports_df`：213 行 × 4 列（索引 200204—201912 唯一升序）；各指标参与 413,384/213、404,570/210、386,942/204、316,430/180（记录/月份）；各列缺失 0/3/9/33（首部月份）；高或低组为空月份 0；`info()`、`describe()` 已输出；保存 `outputs/2026-12-16-hl_ports_df.parquet` 读回 equals True；独立重算 8 个抽查点差 0；证据：Notebook cell 15 实际输出、cell 16 作答说明、`logs/2026-12-16-第3小题多空组合.md`
-  - [ ] 累计收益率曲线：按 `hl_ports_df` 计算四组合累计收益率（首个有值月开始连乘、缺失月留空），四条曲线同一张折线图（纵轴百分比、图例注明）
-- [x] 本次验证：`nbconvert --execute --inplace` 重启内核顺序执行退出码 0、无 error，输出已保存（2026-12-16，覆盖第 2 小题（1）—（5）与第 3 小题多空组合）
+  - [x] 累计收益率曲线：`(1+hl_ports_df).cumprod(skipna=True)-1`，缺失月留空（各列缺失 0/3/9/33 均为首部、无中间缺失；月度最小 −0.1499 > −1）；期末累计 28.45% / 132.47% / 252.70% / −61.66%，期间最高 49.86%/164.73%/281.00%/4.26%，最低 −15.84%/−6.20%/0.04%/−62.55%；手算 `np.prod` 核对一致；保存 `outputs/2026-12-16-hl_cumulative_returns.parquet` 读回 equals True 与 `outputs/2026-12-16-cumulative_returns.png`（已查看：中文、四条曲线、图例含期末值、纵轴百分比、日期横轴）；证据：Notebook cell 18 实际输出、cell 19 作答说明、`logs/2026-12-16-第3小题累计收益曲线.md`
+- [x] 本次验证：`nbconvert --execute --inplace` 重启内核顺序执行退出码 0、无 error，输出已保存（2026-12-16，覆盖第 2 小题（1）—（5）与第 3 小题全部）
 - [ ] 全部小题完成后：重启内核从头到尾顺序运行、检查图表并保存带实际输出的 Notebook
 
 ## 关键证据路径
 
 - 任务说明：`notes/task-brief.md`
 - 过程与核对记录：`logs/2026-12-16-规则理解与第2小题面板对齐.md`
-- 结果数据：`outputs/2026-12-16-stock_ret_val_panel.parquet`（424,107 行 × 5 列）、`outputs/2026-12-16-stock_ret_val_with_stage_returns.parquet`（424,107 行 × 9 列，含四个阶段累积收益）、`outputs/2026-12-16-hl_ports_df.parquet`（213 行 × 4 列，H-L 组合月度收益）
+- 结果数据：`outputs/2026-12-16-stock_ret_val_panel.parquet`（424,107 行 × 5 列）、`outputs/2026-12-16-stock_ret_val_with_stage_returns.parquet`（424,107 行 × 9 列，含四个阶段累积收益）、`outputs/2026-12-16-hl_ports_df.parquet`（213 行 × 4 列，H-L 组合月度收益）、`outputs/2026-12-16-hl_cumulative_returns.parquet`（213 行 × 4 列，累计收益率）、`outputs/2026-12-16-cumulative_returns.png`（四条累计收益率曲线）
 - 迭代经验：`notes/lessons.md`
